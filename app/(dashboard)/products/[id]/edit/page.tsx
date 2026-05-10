@@ -4,13 +4,20 @@ import { ErrorState } from "@/components/shared/error-state";
 import { getFriendlyErrorMessage } from "@/features/_shared/utils/error-messages";
 import { ProductEditForm } from "@/features/products/components/product-edit-form";
 import { getCategories } from "@/features/products/services/categories.service";
-import { getProductById } from "@/features/products/services/products.service";
+import { getProductById, getProducts } from "@/features/products/services/products.service";
 import type { Category } from "@/features/products/types/category.types";
 import type { Product } from "@/features/products/types/product.types";
 
 type ProductEditPageProps = {
   params: Promise<{ id: string }>;
 };
+
+export async function generateStaticParams() {
+  const response = await getProducts();
+  return response.data.map((product) => ({
+    id: product.id,
+  }));
+}
 
 export default async function ProductEditPage({ params }: ProductEditPageProps) {
   const { id } = await params;
