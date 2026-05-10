@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CRM Retail (Next.js)
 
-## Getting Started
+מערכת CRM קמעונאית המבוססת על Next.js App Router.
 
-First, run the development server:
+## הפעלה מקומית
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+האפליקציה זמינה בכתובת [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## מבנה ארכיטקטורה
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `app` - מעטפת RSC, routes, וקבצי תשתית גלובליים (`error`, `not-found`, `loading`).
+- `components/shared` - רכיבי תשתית רוחביים: `TableSkeleton`, `EmptyState`, `ErrorState`, `Toaster`.
+- `features/_shared` - utilities חוצי פיצ'רים כמו נרמול הודעות שגיאה.
 
-## Learn More
+## קונבנציית RSC / CC
 
-To learn more about Next.js, take a look at the following resources:
+- רכיבי `Server Components` משמשים ל־layout, SEO, וטעינת נתונים ראשונית.
+- רכיבי `Client Components` משמשים לאינטראקציות כמו toast, טפסים, dialog ו-hooks.
+- ספקי UI גלובליים מוגדרים ב־`app/providers.tsx`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## הקשחת Production שיושמה
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **נגישות**: RTL, `lang="he"`, skip link, מצבי focus-visible, תמיכה ב־`prefers-reduced-motion`.
+- **רספונסיביות**: פריסת mobile-first עם breakpoints ברורים לרכיבי דף ותשתית.
+- **אמינות UX**: עמודי fallback גלובליים (`app/error.tsx`, `app/not-found.tsx`) ומצבי loading/empty/error אחידים.
+- **Feedback למשתמש**: מערכת toast אחידה עם `sonner`.
 
-## Deploy on Vercel
+## סקריפטים
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `pnpm dev` - סביבת פיתוח.
+- `pnpm build` - בניית production.
+- `pnpm start` - הרצת build.
+- `pnpm lint` - בדיקת ESLint.
